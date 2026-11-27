@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <!-- res/values/colors.xml -->
+    <color name="primary">#F97316</color>
+    <!-- Primary -->
+    <color name="on_primary">#FFFFFF</color>
+    <color name="primary_container">#FFE4CC</color>
+    <color name="on_primary_container">#4A2200</color>
+
+    <!-- warm off-white -->
+    <color name="on_surface">#2A1F19</color>
+
+    <!-- Backgrounds -->
+    <color name="screen_background">#F8FAFC</color>
+    <color name="surface">#FFFBF7</color>
+
+    <!-- Text -->
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#64748B</color>
+
+    <!-- Borders and Inputs -->
+    <color name="input_background">#FFFFFF</color>
+    <color name="input_border">#CBD5E1</color>
+
+    <!-- Status -->
+    <color name="error">#DC2626</color>
+    <color name="success">#15803D</color>
+
+    <color name="primary_dark">#EA580C</color>
+    <color name="primary_soft">#FFF4EA</color>
+    <color name="divider">#EEF2F6</color>
+    <color name="card_surface">#FFFFFF</color>
+    <color name="card_stroke">#E8EDF3</color>
+    <color name="error_soft">#FEF2F2</color>
+    <color name="error_stroke">#FECACA</color>
+    <color name="gradient_start">#FB923C</color>
+    <color name="gradient_end">#EA580C</color>
+
+    <color name="info_soft">#E0F2FE</color>
+    <color name="info_text">#075985</color>
+    <color name="link">#2563EB</color>
+    <color name="accent_amber">#D97706</color>
+    <color name="accent_amber_soft">#FEF3C7</color>
+    <color name="accent_indigo_soft">#E0E7FF</color>
+    <color name="accent_green_soft">#DCFCE7</color>
+
+    <color name="card_selected_background">#E8F0FE</color>
+
+</resources>
