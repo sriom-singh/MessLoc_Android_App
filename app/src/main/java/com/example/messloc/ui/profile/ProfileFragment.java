@@ -32,7 +32,7 @@ public class ProfileFragment extends Fragment {
     private TextView profileName;
     private TextView profileEmail;
     private TextView profileRole;
-
+    private View profileLoadingOverlay;
     private TextView detailName;
     private TextView detailEmail;
     private TextView detailPhone;
@@ -68,22 +68,18 @@ public class ProfileFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
 
         initializeViews(view);
+
+        locationStorage = new UserLocationStorage(requireContext());
+
         setupViewModel();
         setupListeners();
-
-        profileViewModel.loadProfile();
-
-       locationStorage =
-                new UserLocationStorage(requireContext());
-
-        // Display previously saved address
-
     }
 
     private void initializeViews(View view) {
 
         profileName = view.findViewById(R.id.profileName);
         profileEmail = view.findViewById(R.id.profileEmail);
+        profileLoadingOverlay = view.findViewById(R.id.profileLoadingOverlay);
 //        My messes
         myMessesButton = view.findViewById(R.id.myMessesButton);
 
@@ -119,8 +115,16 @@ public class ProfileFragment extends Fragment {
         profileViewModel.getLoading().observe(
                 getViewLifecycleOwner(),
                 isLoading -> {
-                    if (Boolean.TRUE.equals(isLoading)) {
-                        profileName.setText("Loading profile...");
+
+                    boolean hasProfile =
+                            profileViewModel.getProfile().getValue() != null;
+
+                    if (profileLoadingOverlay != null) {
+                        profileLoadingOverlay.setVisibility(
+                                Boolean.TRUE.equals(isLoading) && !hasProfile
+                                        ? View.VISIBLE
+                                        : View.GONE
+                        );
                     }
                 }
         );
